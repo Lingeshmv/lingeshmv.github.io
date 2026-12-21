@@ -79,7 +79,7 @@ flowchart LR
 
 | To do | In progress | Done |
 | --- | --- | --- |
-| Your project | Finding my next team | MSc Business Analytics |
+| Your project | Keep growing | MSc Business Analytics |
 | | | BA and PM at Applogiq |
 | | | BA and PM internship at Meterbolic |
 | | | This website |
