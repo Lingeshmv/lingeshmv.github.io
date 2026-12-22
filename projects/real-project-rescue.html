@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>Project rescue: the real ones | Lingesh Manivasakam</title>
+<meta name="description" content="I checked the UK government's 189 major projects to see which are in trouble and why.">
+<meta property="og:title" content="Project rescue: the real ones">
+<meta property="og:description" content="34 of 189 UK government major projects are rated red. I looked at why and which three I would call first.">
+<meta property="og:image" content="https://lingeshmv.github.io/projects/real-project-rescue.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="project.css"></head><body>
+
+<nav class="top"><a href="../index.html">Lingesh Manivasakam</a><a class="pill" href="../index.html#contact">Contact me</a></nav>
+
+<header class="band open"><div class="in">
+<p class="made">Real data: UK government major projects, March 2026</p>
+<h1>Project rescue: the real ones</h1>
+<p class="lead">The UK government publishes a health rating for its 189 major projects. I took the full list, checked it and looked at every project rated red. I wanted to know why projects get stuck and which ones I'd call first.</p>
+</div></header>
+
+<!-- THE PICTURE -->
+<section class="band slim left" id="s-health"><div class="in">
+<h2>34 of 189 projects are red</h2>
+<p class="text">Red means there are serious problems that need attention now. It doesn't mean the project has failed.</p>
+<div class="rag" id="rag" role="img" aria-label="34 red, 109 amber, 29 green and 17 with no published rating"></div>
+<ul class="key" id="key"></ul>
+<ul class="facts">
+<li><strong>9</strong><p>of the red projects had a better rating a year ago</p></li>
+<li><strong id="bn"></strong><p>is the lifetime cost of the 18 red projects that publish one</p></li>
+<li><strong>16</strong><p>of the 34 belong to the Ministry of Defence, which also has the most projects</p></li>
+</ul>
+<p class="src">Source: NISTA Major Projects Annual Report 2025-26, gov.uk</p>
+</div></section>
+
+<!-- WHY -->
+<section class="band slim left" id="s-why"><div class="in">
+<h2>Why they're stuck</h2>
+<p class="text">Each project explains its rating in a short note. I read the notes for all 34 and grouped the reasons. Many projects have more than one.</p>
+<div class="bars" id="why"></div>
+<p class="text">The most common one is the plan itself. Almost half of the red projects are rebuilding a plan that no longer matched the work. After that comes waiting for someone to decide.</p>
+<p class="src">Source: NISTA Major Projects Annual Report 2025-26, gov.uk. Reasons grouped by me.</p>
+</div></section>
+
+<!-- WARNING SIGN -->
+<section class="band white left" id="s-spend"><div class="in">
+<h2>A quiet budget can be a warning</h2>
+<p class="text">You might expect a project in trouble to overspend. Here it's more often the other way. This is the share of projects forecast to spend at least 10% less than planned in the year.</p>
+<div class="bars" id="spend"></div>
+<p class="text">Money that isn't being spent can mean work that isn't getting done. It could also be a real saving, so I'd use it as a reason to ask and never as proof.</p>
+<p class="src">141 projects published both a planned and a forecast figure for the year: 22 red, 91 amber and 28 green.</p>
+</div></section>
+
+<!-- FIRST CALLS -->
+<section class="band slim left" id="s-calls"><div class="in">
+<h2>Three I'd call first</h2>
+<p class="text">I picked projects with a clear cause that a project manager can act on straight away.</p>
+<ul class="rows">
+<li><div><h3>Marshall</h3><p class="dim">Air traffic equipment for the armed forces</p></div><div><p><b>What's wrong:</b> over 92% of the new equipment is delivered but five installations were going to miss the approved end date of 31 October 2026.</p><p><b>What I'd do:</b> stop reporting one percentage for the whole project. Give each of the five its own owner, blocker and date, then get one new end date approved.</p></div></li>
+<li><div><h3>Matrix</h3><p class="dim">One shared HR and finance system for several departments</p></div><div><p><b>What's wrong:</b> testing couldn't start on time and departments may not have enough experts to do it. The first launch was expected to slip by three to six months.</p><p><b>What I'd do:</b> ask each department for named testers and the days they're free. I wouldn't promise a launch date until those names are in the plan.</p></div></li>
+<li><div><h3>Extra prison places</h3><p class="dim">Two red projects in the same programme</p></div><div><p><b>What's wrong:</b> a key supplier went into administration and both end dates moved by 18 months, from 2029 to 2031.</p><p><b>What I'd do:</b> list the work that supplier was doing, find what can be moved to someone else now and check which other projects depend on them.</p></div></li>
+</ul>
+<p class="src">Based on what was published for March 2026. Things may have moved since then.</p>
+</div></section>
+
+<!-- CHECKS -->
+<section class="band try left" id="s-check"><div class="in">
+<h2>The report doesn't always agree with itself</h2>
+<p class="text">I compared the end date in the table with the end date in the written note. For six of the 34 red projects they're different. For another, the table says red and the note says amber.</p>
+<div class="wrap" style="margin-top:32px"><table class="light"><thead><tr><th>Red project</th><th>End date in the table</th><th>End date in the note</th></tr></thead><tbody id="odd"></tbody></table></div>
+<p class="text" style="margin-top:28px">If two people read the same report and leave with different dates, that's the first thing I'd fix.</p>
+</div></section>
+
+<!-- LIST -->
+<section class="band slim left" id="s-list"><div class="in">
+<h2>All 34 red projects</h2>
+<p class="text">Pick a reason to see which projects have it.</p>
+<div class="sets" id="filters"></div>
+<p id="count" aria-live="polite"></p>
+<div class="wrap"><table class="risk"><thead><tr><th>Project</th><th>Department</th><th>End date</th><th>Lifetime cost</th><th>Why it's red</th></tr></thead><tbody id="list"></tbody></table></div>
+</div></section>
+
+<!-- METHOD -->
+<section class="band slim left"><div class="in">
+<h2>How I did it</h2>
+<p class="text">I used the official data file with all 189 projects and checked my totals against the published report. The ratings match: 34 red, 109 amber, 29 green and 17 that weren't published.</p>
+<p class="text">The ratings are from the end of March 2026 and each department writes its own notes. Some costs and dates are held back, so they show as "not published" here. When a project gives a range of end dates I show the earliest and the latest.</p>
+<p class="text">I also have a practice project where I plan a rescue from start to finish, with the new launch date and the message to the client.</p>
+<p class="row" style="margin-top:34px"><a class="pill solid" href="booking-app-rescue.html">See the practice rescue</a><a class="pill" href="real-project-rescue.xlsx" download>Download the Excel file</a><a class="pill" href="https://www.gov.uk/government/publications/nista-major-projects-annual-report-2025-26">Open the official data</a></p>
+<p class="src">Contains public sector information licensed under the Open Government Licence v3.0.</p>
+</div></section>
+
+<script>
+/* THE NUMBERS. From the NISTA Major Projects Annual Report 2025-26 data file. */
+const ratings=[['Red',34,'#dc3c3d'],['Amber',109,'#fbb315'],['Green',29,'#0aac23'],['Not published',17,'#7f8589']];
+/* share of projects forecast to spend at least 10% less than planned: [rating, projects, out of, colour] */
+const under=[['Red',13,22,'#dc3c3d'],['Amber',40,91,'#fbb315'],['Green',8,28,'#0aac23']];
+const reasons={P:'The plan is being redone',D:'Waiting for a decision',M:"Money isn't settled",T:'Testing or technical problems',S:'Supplier problems',H:'Not enough people',N:'No clear reason published'};
+/* [project, department, end date, lifetime cost in £m, reasons] */
+const red=[
+['Livestock Information Transformation','Defra','Mar 2029 to Mar 2030',525.5,'P'],
+['Farming and Countryside Programme','Defra','Dec 2028',25494.95,'P'],
+['Warm Homes Agency','Energy','Dec 2027',276.69,'P'],
+['Geological Disposal Facility','Energy','Jan 2050 to Mar 2060',null,'M'],
+['Hydrogen Allocation Round 2','Energy','Dec 2041',9427.02,'D'],
+['HS2 Phase 1','Transport','',null,'P'],
+['East Coast Digital Programme','Transport','Oct 2030',3030.39,'P'],
+['East Coast Mainline Programme','Transport','May 2027',1276.49,'P'],
+['Rail Reform: Great British Railways','Transport','',null,'D'],
+['Matrix Cluster Transformation','Science and Technology','Nov 2027',889.81,'PTH'],
+['Unity Programme','HMRC','Apr 2028',245.97,'PH'],
+['NS&I Transformation','Treasury','',null,'PMD'],
+['Asylum Support Accommodation','Home Office','Dec 2029',null,'P'],
+['Asylum Accommodation Programme','Home Office','Mar 2027',null,'N'],
+['Remediation Portfolio (unsafe cladding)','Housing','Mar 2036',9726.6,'M'],
+['UK Holocaust Memorial','Housing','',141.87,'D'],
+['Protector','Defence','Jun 2030',1732.77,'PDTH'],
+['Multi Role Strike Ship','Defence','Jan 2040',null,'PMD'],
+['Future Air Dominance System','Defence','Aug 2045',null,'MD'],
+['Skynet 6','Defence','Dec 2041',null,'MDSH'],
+['Submarine Waterfront Infrastructure','Defence','May 2031',2230.52,'PM'],
+['Armour MBT 2025','Defence','Oct 2032',1979.22,'TS'],
+['Next Generation Communication Network','Defence','Mar 2030',null,'PM'],
+['Marshall','Defence','Oct 2026',1997.56,'DS'],
+['Spearcap 3','Defence','Dec 2047',null,'PDTH'],
+['New Style of IT Deployed','Defence','Mar 2029',1598.79,'PMH'],
+['Armoured Cavalry 2025','Defence','Mar 2030',8935.68,'DT'],
+['E7 Wedgetail','Defence','Jul 2030',2128.05,'SH'],
+['Mine Hunting Capability','Defence','Mar 2034',null,'N'],
+['Future Combat Air System','Defence','',null,'MDT'],
+['Type 31 frigates','Defence','Jul 2033',null,'MDT'],
+['Submarine Dismantling','Defence','Oct 2028',541.73,'TS'],
+['Prison places: houseblocks and refurbishment','Justice','Feb 2031',null,'S'],
+['Prison places: Category D','Justice','Mar 2031',null,'S']];
+const odd=[['Protector','30 June 2030','30 June 2026'],['Type 31 frigates','31 July 2033','31 May 2030'],['E7 Wedgetail','1 July 2030','31 December 2027'],['Armour MBT 2025','11 October 2032','22 May 2031'],['New Style of IT Deployed','31 March 2029','30 April 2030'],['Next Generation Communication Network','25 March 2030','30 August 2030']];
+
+const $=i=>document.getElementById(i),pc=(a,b)=>Math.round(a/b*100);
+const money=m=>m==null?'Not published':m>=1000?'£'+(m/1000).toFixed(1)+'bn':'£'+Math.round(m)+'m';
+$('bn').textContent='£'+Math.round(red.reduce((s,r)=>s+(r[3]||0),0)/1000)+'bn';
+$('rag').innerHTML=ratings.map(([n,v,c])=>`<i style="flex:${v};background:${c}" title="${n}: ${v} projects (${pc(v,189)}%)"></i>`).join('');
+$('key').innerHTML=ratings.map(([n,v,c])=>`<li><i style="background:${c}"></i><b>${v}</b> ${n.toLowerCase()}</li>`).join('');
+const has=k=>red.filter(r=>r[4].includes(k));
+const bar=(n,w,l,c,t)=>`<div class="bar" title="${t}"><span>${n}</span><div><i style="width:calc((100% - 72px)*${w});background:${c}"></i><b>${l}</b></div></div>`;
+const order=Object.keys(reasons),most=has('P').length;
+$('why').innerHTML=order.map(k=>bar(reasons[k],has(k).length/most,has(k).length,k=='N'?'#7f8589':'var(--coral)',has(k).map(r=>r[0]).join(', '))).join('');
+$('spend').innerHTML=under.map(([n,a,b,c])=>bar(n,a/b/.6,pc(a,b)+'%',c,`${a} of ${b} ${n.toLowerCase()} projects`)).join('');
+$('odd').innerHTML=odd.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+$('filters').innerHTML=[['','All']].concat(Object.entries(reasons)).map(([k,n])=>`<button class="pill" data-k="${k}">${n}</button>`).join('');
+const show=k=>{const l=k?has(k):red;
+ $('count').textContent=l.length+(l.length==1?' project':' projects');
+ $('list').innerHTML=l.map(r=>`<tr><th>${r[0]}</th><td data-h="Department">${r[1]}</td><td data-h="End date">${r[2]||'Not published'}</td><td data-h="Lifetime cost">${money(r[3])}</td><td data-h="Why it's red">${[...r[4]].map(x=>reasons[x]).join('<br>')}</td></tr>`).join('');
+ document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k))};
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>show(b.dataset.k));show('');
+</script>
+</body></html>

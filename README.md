@@ -107,6 +107,7 @@ Open the folder in a code editor such as [VS Code](https://code.visualstudio.com
 | Colours | `style.css` | The COLOURS list at the top |
 | Name, role, email and About me | `index.html` | The comments in capitals, such as `ABOUT ME` |
 | What I do, Try me, projects, experience and education | `content.js` | Each list has a note above it |
+| Project pages | `projects` folder | The comments in capitals and `THE NUMBERS` |
 | Cards on the laptop | `index.html` | `SPRINT BOARD` |
 | Avatar | `avatar` folder | See below |
 | How things move | `style.css` and `effects.js` | The notes above each part |
@@ -136,3 +137,11 @@ Please replace my name, avatar, work history and contact details with your own b
 - An AI image generator for the avatar, cut into layers and animated with CSS
 
 I built it with help from Claude, an AI assistant. I decided what it should say and do, gave feedback on each version and checked the content against my own experience.
+
+## Project rescue: the real ones
+
+I looked at the UK government's 189 major projects to see which are in trouble and why.
+
+- [Read the project](https://lingeshmv.github.io/projects/real-project-rescue.html)
+- [Excel file](projects/real-project-rescue.xlsx) with the 34 red projects, the reasons, the totals and the date errors I found
+- [Official data](https://www.gov.uk/government/publications/nista-major-projects-annual-report-2025-26) from gov.uk, used under the Open Government Licence v3.0

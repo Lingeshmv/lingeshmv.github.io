@@ -105,6 +105,10 @@ h1 span{display:block}
 svg text{font-family:Archivo,Arial,sans-serif;font-weight:650}
 @media(min-width:900px) and (min-height:700px){.case{position:sticky;top:calc(28px + var(--i)*16px);transform:scale(var(--k,1));transform-origin:50% 0}}
 
+/* link to a practice project */
+.practice{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;margin-top:clamp(28px,4vw,48px);padding-top:clamp(28px,4vw,48px);border-top:1.5px solid var(--line)}
+.practice p{color:var(--dim)}
+
 /* path */
 .path{margin-top:clamp(40px,6vw,76px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,6vw,90px)}
 .path h3{color:var(--coral);margin-bottom:12px}

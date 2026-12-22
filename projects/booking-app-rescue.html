@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>Project rescue: a late booking app | Lingesh Manivasakam</title>
+<meta name="description" content="A practice project management case study: how I would bring a late booking app back on track.">
+<meta property="og:title" content="Project rescue: a late booking app">
+<meta property="og:description" content="A practice case study. The launch is four weeks away and less than half the work is done. What would you do?">
+<meta property="og:image" content="https://lingeshmv.github.io/projects/booking-app-rescue.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="project.css"></head><body>
+
+<nav class="top"><a href="../index.html">Lingesh Manivasakam</a><a class="pill" href="../index.html#contact">Contact me</a></nav>
+
+<header class="band open"><div class="in">
+<p class="made">Practice project. The client, the team and the numbers are made up.</p>
+<h1>Project rescue</h1>
+<p class="lead">A chain of bike repair shops wants an app where customers can book a repair. The launch is four weeks away and less than half the work is done. I set myself this problem to show how I'd bring it back on track.</p>
+</div></header>
+
+<!-- WHERE IT STANDS -->
+<section class="band slim left"><div class="in">
+<h2>Where it stands</h2>
+<p class="text">The plan was 12 weeks, split into six sprints of two weeks. The team sizes work in points and planned to finish 20 points a sprint. At the end of week 8 they have finished 56 points. The plan said 80.</p>
+<p class="text">They finish about 14 points a sprint and 80 points are left. At that speed the full app is ready in week 20, which is eight weeks late.</p>
+<figure class="chart"><div id="chart"></div>
+<figcaption id="read" aria-live="polite">Point at a sprint, tap it or use the Tab key to see its numbers.</figcaption>
+<details><summary>See the numbers as a table</summary><div class="wrap"><table><thead><tr><th>End of week</th><th>Planned points</th><th>Finished points</th></tr></thead><tbody id="rows"></tbody></table></div></details></figure>
+</div></section>
+
+<!-- WHY IT SLIPPED -->
+<section class="band slim left"><div class="in">
+<h2>Why it slipped</h2>
+<ul class="rows">
+<li><h3>New requests walked straight in</h3><p>Loyalty points, reviews and a dark theme were agreed in calls and added to the sprint. Together they added 16 points. Nothing was taken out and the launch date never moved.</p></li>
+<li><h3>Testing came last</h3><p>The tester saw each feature on the last two days of the sprint. Bugs came back when the developers had already started something else, so they had to stop and go back.</p></li>
+<li><h3>The reports sounded fine</h3><p>Every weekly update said "nearly done". Nobody put the finished points next to the plan, so the client didn't know there was a problem.</p></li>
+</ul>
+</div></section>
+
+<!-- PICKER -->
+<section class="band try left"><div class="in">
+<h2>What would you launch first?</h2>
+<p class="text">Asking the team to work faster isn't a plan. Adding new developers with four weeks left would slow the team down while they learn the project. So I'd launch a smaller app first. Tick what goes into the first release and watch the date move.</p>
+<div class="sets"><button class="pill" data-set="mine">My choice</button><button class="pill" data-set="pilot">Pilot for week 12</button><button class="pill" data-set="all">Everything</button></div>
+<div class="pick"><div id="items"></div>
+<div class="sum" aria-live="polite"><p>Ready at the end of</p><strong id="week"></strong><p id="pts"></p><p id="say2"></p></div></div>
+</div></section>
+
+<!-- FIRST WEEK -->
+<section class="band slim left"><div class="in">
+<h2>My first week</h2>
+<ul class="rows">
+<li><h3>Monday: get the facts</h3><p>I talk to each person on the team alone and ask what's slowing them down. I check every "nearly done" ticket and mark it done or not done.</p></li>
+<li><h3>Tuesday: pause new requests</h3><p>Nothing new goes into the sprint for now. New ideas go on a list where the client can see them.</p></li>
+<li><h3>Wednesday: size what's left</h3><p>The team sizes the remaining work again. I plan with 14 points a sprint because that's what they've really done, not the 20 we hoped for.</p></li>
+<li><h3>Thursday: talk to the client</h3><p>I call first and send the message below after it. I bring the options, the dates and the one I recommend.</p></li>
+<li><h3>Friday: restart</h3><p>We plan the next sprint around the first release. The tester joins on day one and each feature is tested as soon as it's built.</p></li>
+</ul>
+</div></section>
+
+<!-- CLIENT MESSAGE -->
+<section class="band white left"><div class="in">
+<h2>What I'd tell the client</h2>
+<div class="letter">
+<p>Hi Priya,</p>
+<p>Thanks for your time on the phone. Here is what we talked about.</p>
+<p>The full app won't be ready for week 12. At the speed we're working, it would be ready in week 20. We should have told you sooner and I'm sorry we didn't.</p>
+<p>I recommend that we launch in two steps. In week 14 your customers can book a repair, change it and get a confirmation text. Your staff can see the day's jobs. Online payment, live tracking and the other extras follow in week 20.</p>
+<p>If the spring campaign can't move, we can start with two shops in week 12 and open the rest two weeks later.</p>
+<p>Could you tell me by Tuesday which one you prefer? From now on I'll send you one page every Friday with what's finished, what's left and the current launch date.</p>
+<p>Lingesh</p>
+</div>
+</div></section>
+
+<!-- RISKS -->
+<section class="band slim left"><div class="in">
+<h2>What could still go wrong</h2>
+<table class="risk"><thead><tr><th>Risk</th><th>Chance</th><th>What I'd do</th><th>Early warning</th></tr></thead><tbody>
+<tr><th>New requests slip in again</th><td data-h="Chance">High</td><td data-h="What I'd do">Size each one. If it goes in, something of the same size comes out and the client agrees to it in writing.</td><td data-h="Early warning">Someone is working on something that has no ticket</td></tr>
+<tr><th>There are only 4 spare points before week 14</th><td data-h="Chance">Medium</td><td data-h="What I'd do">Check the date every week. If we fall behind, "change or cancel" waits and customers phone the shop.</td><td data-h="Early warning">A sprint ends with fewer than 14 points finished</td></tr>
+<tr><th>The spring campaign can't move</th><td data-h="Chance">Medium</td><td data-h="What I'd do">Run the two-shop pilot in week 12.</td><td data-h="Early warning">No answer from the client by Tuesday</td></tr>
+<tr><th>Only one developer knows the booking calendar</th><td data-h="Chance">Low</td><td data-h="What I'd do">Pair the two developers on it this sprint and write down how it works.</td><td data-h="Early warning">Calendar tickets wait for the same person</td></tr>
+</tbody></table>
+</div></section>
+
+<!-- LESSONS -->
+<section class="band slim left"><div class="in">
+<h2>What I take from it</h2>
+<p class="text">A late project is usually late for a while before anyone says it. I'd compare finished work with the plan from the first sprint and tell the client while there is still time to choose.</p>
+<p class="text">This one is practice, but the tools are the ones I've used at work. At Applogiq I helped run sprint planning, wrote client requirements as user stories in Jira and coordinated user acceptance testing before releases.</p>
+<p class="row" style="margin-top:34px"><a class="pill solid" href="../index.html#contact">Talk to me about it</a><a class="pill" href="../index.html#work">See my real work</a></p>
+</div></section>
+
+<script>
+/* THE NUMBERS. Change them here and the chart, table and picker follow. */
+const speed=14, doneWeek=8;
+const plan=[0,20,40,60,80,100,120], finished=[0,15,28,42,56], total=136;
+/* [name, points, must it be in the first release, what happens without it] */
+const items=[
+ ['Confirm a booking',8,1,'customers can\'t finish a booking'],
+ ['Stop double bookings',5,1,'two customers can get the same slot'],
+ ['Daily job list for staff',8,1,'the shops can\'t see who is coming'],
+ ['Fix the serious bugs',6,1,'the app isn\'t safe to launch'],
+ ['Change or cancel a booking',6,1,'customers have to phone the shop to make a change'],
+ ['Confirmation text',5,1,'customers don\'t get a text about their booking'],
+ ['Online payment',10,0],['Live repair tracking',10,0],['Loyalty points',8,0],
+ ['Photo upload',6,0],['Reviews',4,0],['Dark theme',4,0]];
+
+const $=i=>document.getElementById(i);
+/* chart, drawn once wide and once for phones */
+const draw=(W,H,f,cls)=>{const L=f*2.6,B=H-f*2.4,T=f*1.6,R=W-f*1.9,x=w=>L+(R-L)*w/20,y=p=>B-(B-T)*p/140;
+ const pts=(a)=>a.map((p,i)=>x(i*2)+','+y(p)).join(' ');
+ const t=(a,b,s,o='')=>`<text x="${a}" y="${b}" font-size="${f}" fill="var(--ink)" ${o}>${s}</text>`;
+ return `<svg class="${cls}" viewBox="0 0 ${W} ${H}" role="group" aria-label="Line chart. The plan reached 120 points in week 12. The team has finished 56 points by week 8 and reaches all 136 points in week 20 at its current speed.">`
+ +[0,40,80,120].map(p=>`<path d="M${L} ${y(p)}H${R}" stroke="var(--line)"/><text x="${L-f*.6}" y="${y(p)+f*.35}" font-size="${f}" fill="var(--dim)" text-anchor="end">${p}</text>`).join('')
+ +[0,4,8,12,16,20].map(w=>`<text x="${x(w)}" y="${B+f*1.7}" font-size="${f}" fill="var(--dim)" text-anchor="middle">${w?'Week '+w:'Start'}</text>`).join('')
+ +`<polyline points="${pts(plan)}" fill="none" stroke="var(--dim)" stroke-width="2"/>`
+ +`<path d="M${x(8)} ${y(56)}L${x(20)} ${y(total)}" stroke="var(--coral)" stroke-width="2" stroke-dasharray="7 7"/>`
+ +`<polyline points="${pts(finished)}" fill="none" stroke="var(--coral)" stroke-width="3"/>`
+ +finished.map((p,i)=>i?`<circle cx="${x(i*2)}" cy="${y(p)}" r="5" fill="var(--coral)" stroke="var(--bg)" stroke-width="2"/>`:'').join('')
+ +t(x(12),y(120)-f*.8,'The plan','text-anchor="middle"')
+ +t(x(8)+f*.8,y(56)+f*1.2,'Finished so far')
+ +t(x(20),y(total)-f*.8,'At this speed','text-anchor="end"')
+ +finished.map((p,i)=>i?`<rect class="hit" tabindex="0" role="img" aria-label="Week ${i*2}: ${p} points finished, ${plan[i]} planned" data-i="${i}" x="${x(i*2-1)}" y="${T}" width="${x(2)-x(0)}" height="${B-T}"/>`:'').join('')+'</svg>'};
+$('chart').innerHTML=draw(1100,430,17,'large')+draw(380,320,13,'small');
+document.querySelectorAll('.hit').forEach(h=>{const i=+h.dataset.i,show=()=>$('read').textContent=`End of week ${i*2}: ${finished[i]} points finished and ${plan[i]} planned, so the team is ${plan[i]-finished[i]} points behind.`;
+ h.onpointerenter=h.onfocus=h.onclick=show});
+$('rows').innerHTML=plan.map((p,i)=>i?`<tr><td>${i*2}</td><td>${p}</td><td>${finished[i]??'Not reached yet'}</td></tr>`:'').join('');
+
+/* release picker */
+$('items').innerHTML=items.map(([n,p],i)=>`<label><input type="checkbox" id="it${i}">${n}<span>${p} points</span></label>`).join('');
+const count=()=>{const on=items.filter((_,i)=>$('it'+i).checked),p=on.reduce((s,a)=>s+a[1],0),w=doneWeek+2*Math.ceil(p/speed),miss=items.filter((a,i)=>a[2]&&!$('it'+i).checked);
+ $('week').textContent=p?'Week '+w:'No release';
+ $('pts').textContent=p?`${p} points at ${speed} a sprint. ${w<=12?'That meets the original date.':`That is ${w-12} weeks after the original date.`}`:'Tick something to start.';
+ $('say2').textContent=!p?'':miss.length?`Without "${miss[0][0].toLowerCase()}", ${miss[0][3]}.${miss.length>1?` ${miss.length-1} more must-have${miss.length>2?'s are':' is'} missing.`:''}`:p>42?'Every must-have is in. Could any of the extras wait?':'Every must-have is in and customers get a useful app sooner.'};
+const sets={mine:a=>a[2],pilot:(a,i)=>i<4,all:()=>1};
+const use=k=>{items.forEach((a,i)=>$('it'+i).checked=!!sets[k](a,i));count()};
+$('items').onchange=count;document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>use(b.dataset.set));use('all');
+</script>
+</body></html>
