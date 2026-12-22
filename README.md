@@ -143,5 +143,5 @@ I built it with help from Claude, an AI assistant. I decided what it should say 
 I looked at the UK government's 189 major projects to see which are in trouble and why.
 
 - [Read the project](https://lingeshmv.github.io/projects/real-project-rescue.html)
-- [Excel file](projects/real-project-rescue.xlsx) with the 34 red projects, the reasons, the totals and the date errors I found
+- [Excel file](projects/real-project-rescue.xlsx) with the 34 red projects, the reasons, my 30-day rescue plan, the totals and the date errors I found
 - [Official data](https://www.gov.uk/government/publications/nista-major-projects-annual-report-2025-26) from gov.uk, used under the Open Government Licence v3.0

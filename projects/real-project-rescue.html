@@ -15,7 +15,7 @@
 <header class="band open"><div class="in">
 <p class="made">Real data: UK government major projects, March 2026</p>
 <h1>Project rescue: the real ones</h1>
-<p class="lead">The UK government publishes a health rating for its 189 major projects. I took the full list, checked it and looked at every project rated red. I wanted to know why projects get stuck and which ones I'd call first.</p>
+<p class="lead">The UK government publishes a health rating for its 189 major projects. I took the full list, checked it and looked at every project rated red. I wanted to know why projects get stuck, which ones I'd call first and how I'd get them moving again.</p>
 </div></header>
 
 <!-- THE PICTURE -->
@@ -60,6 +60,20 @@
 <li><div><h3>Extra prison places</h3><p class="dim">Two red projects in the same programme</p></div><div><p><b>What's wrong:</b> a key supplier went into administration and both end dates moved by 18 months, from 2029 to 2031.</p><p><b>What I'd do:</b> list the work that supplier was doing, find what can be moved to someone else now and check which other projects depend on them.</p></div></li>
 </ul>
 <p class="src">Based on what was published for March 2026. Things may have moved since then.</p>
+</div></section>
+
+<!-- SOLUTION -->
+<section class="band slim left" id="s-plan"><div class="in">
+<h2>My 30-day rescue plan</h2>
+<p class="text">25 of the 34 red projects are redoing their plan or waiting for a decision. So I'd fix those two things first. This is what I'd do with the three projects.</p>
+<div class="wrap" style="margin-top:36px"><table class="risk"><thead><tr><th>When</th><th>Marshall</th><th>Matrix</th><th>Extra prison places</th></tr></thead><tbody id="plan"></tbody></table></div>
+<h3 style="margin-top:52px">How I'd know it worked</h3>
+<ul class="rows" style="margin-top:22px">
+<li><h3>One date</h3><p>Each project has one approved end date and every report shows the same one.</p></li>
+<li><h3>No open questions without a name</h3><p>Every decision has one person who makes it and a day it's needed by.</p></li>
+<li><h3>Progress you can count</h3><p>The weekly update shows sites finished, tests passed or work handed over. It never says "nearly done".</p></li>
+</ul>
+<p class="src">This is the plan I'd recommend from the published information. I haven't worked on these projects.</p>
 </div></section>
 
 <!-- CHECKS -->
@@ -133,6 +147,13 @@ const red=[
 ['Prison places: Category D','Justice','Mar 2031',null,'S']];
 const odd=[['Protector','30 June 2030','30 June 2026'],['Type 31 frigates','31 July 2033','31 May 2030'],['E7 Wedgetail','1 July 2030','31 December 2027'],['Armour MBT 2025','11 October 2032','22 May 2031'],['New Style of IT Deployed','31 March 2029','30 April 2030'],['Next Generation Communication Network','25 March 2030','30 August 2030']];
 
+/* the rescue plan: [when, Marshall, Matrix, extra prison places] */
+const plan=[
+['Week 1: get the facts','List the five late sites. Write down what blocks each one and who owns it.','List every test that hasn\'t started and the skills it needs.','List all the work the supplier was doing and how far it got.'],
+['Week 2: fix the plan','Set a date for each site with the team that does the work.','Get named testers and free days from each department.','Sort the work into three groups: move to someone else, wait or stop.'],
+['Week 3: get the decision','Take one new end date to the approval committee, with the cost of waiting.','Start with the department that\'s ready first. Agree what must pass before launch.','Take the supplier options to the decision maker, with a cost and a date for each.'],
+['Week 4: report it','Report how many of the five sites are left, every week.','Set the launch date from the test results.','Publish the new dates and check them every week with the new supplier.']];
+
 const $=i=>document.getElementById(i),pc=(a,b)=>Math.round(a/b*100);
 const money=m=>m==null?'Not published':m>=1000?'£'+(m/1000).toFixed(1)+'bn':'£'+Math.round(m)+'m';
 $('bn').textContent='£'+Math.round(red.reduce((s,r)=>s+(r[3]||0),0)/1000)+'bn';
@@ -143,6 +164,7 @@ const bar=(n,w,l,c,t)=>`<div class="bar" title="${t}"><span>${n}</span><div><i s
 const order=Object.keys(reasons),most=has('P').length;
 $('why').innerHTML=order.map(k=>bar(reasons[k],has(k).length/most,has(k).length,k=='N'?'#7f8589':'var(--coral)',has(k).map(r=>r[0]).join(', '))).join('');
 $('spend').innerHTML=under.map(([n,a,b,c])=>bar(n,a/b/.6,pc(a,b)+'%',c,`${a} of ${b} ${n.toLowerCase()} projects`)).join('');
+$('plan').innerHTML=plan.map(r=>`<tr><th>${r[0]}</th><td data-h="Marshall">${r[1]}</td><td data-h="Matrix">${r[2]}</td><td data-h="Extra prison places">${r[3]}</td></tr>`).join('');
 $('odd').innerHTML=odd.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
 $('filters').innerHTML=[['','All']].concat(Object.entries(reasons)).map(([k,n])=>`<button class="pill" data-k="${k}">${n}</button>`).join('');
 const show=k=>{const l=k?has(k):red;
