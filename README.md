@@ -139,10 +139,6 @@ Please replace my name, avatar, work history and contact details with your own b
 
 I built it with help from Claude, an AI assistant. I decided what it should say and do, gave feedback on each version and checked the content against my own experience.
 
-## Project rescue: the real ones
+## My projects
 
-I looked at the UK government's 189 major projects to see which are in trouble and why.
-
-- [Read the project](https://lingeshmv.github.io/projects/real-project-rescue.html)
-- [Excel file](projects/real-project-rescue.xlsx) with the 34 red projects, the reasons, my 30-day rescue plan, the totals and the date errors I found
-- [Official data](https://www.gov.uk/government/publications/nista-major-projects-annual-report-2025-26) from gov.uk, used under the Open Government Licence v3.0
+The read me, Excel file and pictures for each project are in my [projects repository](https://github.com/Lingeshmv/projects).
