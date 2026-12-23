@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8">
-<title>Project rescue: the real ones | Lingesh Manivasakam</title>
-<meta name="description" content="I checked the UK government's 189 major projects to see which are in trouble and why.">
-<meta property="og:title" content="Project rescue: the real ones">
-<meta property="og:description" content="34 of 189 UK government major projects are rated red. I looked at why and which three I would call first.">
+<title>Government project rescue: last year and now | Lingesh Manivasakam</title>
+<meta name="description" content="Two years of official data on the UK government's major projects, cleaned in Python and explained the way a project manager would explain it to a client.">
+<meta property="og:title" content="Government project rescue: last year and now">
+<meta property="og:description" content="What changed in the UK government's major projects in one year, why 34 of them are red and what I'd do next.">
 <meta property="og:image" content="https://lingeshmv.github.io/projects/real-project-rescue.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap">
@@ -13,164 +13,411 @@
 <nav class="top"><a href="../index.html">Lingesh Manivasakam</a><a class="pill" href="../index.html#contact">Contact me</a></nav>
 
 <header class="band open"><div class="in">
-<p class="made">Real data: UK government major projects, March 2026</p>
-<h1>Project rescue: the real ones</h1>
-<p class="lead">The UK government publishes a health rating for its 189 major projects. I took the full list, checked it and looked at every project rated red. I wanted to know why projects get stuck, which ones I'd call first and how I'd get them moving again.</p>
+<p class="made">Real data: UK government major projects, 2025 and 2026</p>
+<h1>Last year and now</h1>
+<p class="lead">The UK government gives its major projects a health rating every year. I took the last two years of data, cleaned it in Python and compared them. This page is how I'd walk a client through it: what it was like before, where it stands now, why and what I'd do next.</p>
 </div></header>
 
-<!-- THE PICTURE -->
-<section class="band slim left" id="s-health"><div class="in">
-<h2>34 of 189 projects are red</h2>
-<p class="text">Red means there are serious problems that need attention now. It doesn't mean the project has failed.</p>
-<div class="rag" id="rag" role="img" aria-label="34 red, 109 amber, 29 green and 17 with no published rating"></div>
+<!-- THE SHORT VERSION -->
+<section class="band slim left" id="s-short"><div class="in">
+<h2>The short version</h2>
+<p class="text">There are fewer projects than a year ago but more of them are in serious trouble. When an end date slips, it's usually by more than a year.</p>
+<ul class="pair" id="pair"></ul>
+<p class="src">Ratings at the end of March 2025 and March 2026. Red means there are serious problems that need attention now. It doesn't mean the project has failed.</p>
+</div></section>
+
+<!-- DASHBOARD -->
+<section class="band slim left" id="s-dash"><div class="in">
+<h2>Before and now</h2>
+<p class="text">Pick a department or a type of project. Everything in this section changes with it.</p>
+<div class="tools">
+<label>Department<select id="dep"></select></label>
+<label>Type of project<select id="cat"></select></label>
+<button class="pill" id="reset">Show everything</button>
+</div>
+<div class="years" id="years"></div>
 <ul class="key" id="key"></ul>
-<ul class="facts">
-<li><strong>9</strong><p>of the red projects had a better rating a year ago</p></li>
-<li><strong id="bn"></strong><p>is the lifetime cost of the 18 red projects that publish one</p></li>
-<li><strong>16</strong><p>of the 34 belong to the Ministry of Defence, which also has the most projects</p></li>
+
+<div class="flow"><h3>Where last year's projects ended up</h3><p>Last year is on the left and this year is on the right. Click a band to list its projects.</p><div id="flow"></div></div>
+
+<div class="listhead"><h3 id="count" aria-live="polite" style="margin:0"></h3><button class="pill" id="clear" hidden>Clear the band</button></div>
+<div class="scroll" tabindex="0" role="region" aria-label="List of projects"><table class="risk"><thead><tr><th>Project</th><th>Department</th><th>March 2025</th><th>March 2026</th><th>End date last year</th><th>End date now</th></tr></thead><tbody id="list"></tbody></table></div>
+</div></section>
+
+<!-- WHAT HAPPENED -->
+<section class="band white left" id="s-story"><div class="in">
+<h2>What happened</h2>
+<ul class="rows">
+<li><h3>Half of last year's red projects are still red</h3><p>16 of the 31 didn't change. 12 improved and 3 left the list, so a red project can recover within a year.</p></li>
+<li><h3>18 projects took their place</h3><p>14 slipped from amber to red. Another 4 joined the list this year and were already red.</p></li>
+<li><h3>Amber projects moved both ways</h3><p>18 went from amber to green, which is more than the 14 that went to red.</p></li>
+<li><h3>End dates kept moving</h3><p>139 projects published an end date in both years. For 60 of them it's now later, usually by about 17 months.</p></li>
 </ul>
-<p class="src">Source: NISTA Major Projects Annual Report 2025-26, gov.uk</p>
 </div></section>
 
 <!-- WHY -->
 <section class="band slim left" id="s-why"><div class="in">
-<h2>Why they're stuck</h2>
-<p class="text">Each project explains its rating in a short note. I read the notes for all 34 and grouped the reasons. Many projects have more than one.</p>
+<h2>Why 34 are red</h2>
+<p class="text">Each project explains its rating in a written note. I grouped the notes for all 34 red projects by reason. A project can have more than one.</p>
 <div class="bars" id="why"></div>
-<p class="text">The most common one is the plan itself. Almost half of the red projects are rebuilding a plan that no longer matched the work. After that comes waiting for someone to decide.</p>
-<p class="src">Source: NISTA Major Projects Annual Report 2025-26, gov.uk. Reasons grouped by me.</p>
+<p class="text">25 of the 34 are redoing their plan, waiting for a decision or both. That's good news in one way, because those are things a project team can fix.</p>
+<p class="src">The official data has no reason column, so the grouping is a judgement.</p>
 </div></section>
 
 <!-- WARNING SIGN -->
-<section class="band white left" id="s-spend"><div class="in">
-<h2>A quiet budget can be a warning</h2>
-<p class="text">You might expect a project in trouble to overspend. Here it's more often the other way. This is the share of projects forecast to spend at least 10% less than planned in the year.</p>
-<div class="bars" id="spend"></div>
-<p class="text">Money that isn't being spent can mean work that isn't getting done. It could also be a real saving, so I'd use it as a reason to ask and never as proof.</p>
-<p class="src">141 projects published both a planned and a forecast figure for the year: 22 red, 91 amber and 28 green.</p>
+<section class="band try left" id="s-test"><div class="in">
+<h2>Could we have seen it coming?</h2>
+<p class="text">I tested one early warning. Did amber projects that were spending less than planned turn red more often a year later?</p>
+<div class="wrap" style="margin-top:32px"><table class="light"><thead><tr><th>Spending below plan by at least</th><th>Turned red</th><th>Everyone else</th></tr></thead><tbody>
+<tr><th>5%</th><td>20%</td><td>7%</td></tr><tr><th>10%</th><td>23%</td><td>7%</td></tr><tr><th>15%</th><td>21%</td><td>10%</td></tr><tr><th>20%</th><td>12%</td><td>15%</td></tr><tr><th>25%</th><td>14%</td><td>15%</td></tr></tbody></table></div>
+<p class="text" style="margin-top:28px">It looks strong at 10%, then disappears at 20%. A real warning sign should get stronger as the gap gets bigger. So I'd use low spending as a reason to ask a question and never as an alarm.</p>
+<p style="margin-top:20px">Based on 97 projects that were amber last year and published their budget. 14 of them turned red.</p>
 </div></section>
 
 <!-- FIRST CALLS -->
 <section class="band slim left" id="s-calls"><div class="in">
-<h2>Three I'd call first</h2>
+<h2>Where I'd start</h2>
 <p class="text">I picked projects with a clear cause that a project manager can act on straight away.</p>
 <ul class="rows">
-<li><div><h3>Marshall</h3><p class="dim">Air traffic equipment for the armed forces</p></div><div><p><b>What's wrong:</b> over 92% of the new equipment is delivered but five installations were going to miss the approved end date of 31 October 2026.</p><p><b>What I'd do:</b> stop reporting one percentage for the whole project. Give each of the five its own owner, blocker and date, then get one new end date approved.</p></div></li>
-<li><div><h3>Matrix</h3><p class="dim">One shared HR and finance system for several departments</p></div><div><p><b>What's wrong:</b> testing couldn't start on time and departments may not have enough experts to do it. The first launch was expected to slip by three to six months.</p><p><b>What I'd do:</b> ask each department for named testers and the days they're free. I wouldn't promise a launch date until those names are in the plan.</p></div></li>
-<li><div><h3>Extra prison places</h3><p class="dim">Two red projects in the same programme</p></div><div><p><b>What's wrong:</b> a key supplier went into administration and both end dates moved by 18 months, from 2029 to 2031.</p><p><b>What I'd do:</b> list the work that supplier was doing, find what can be moved to someone else now and check which other projects depend on them.</p></div></li>
+<li><div><h3>Marshall</h3><p class="dim">Air traffic equipment for the armed forces. It went from amber to red.</p></div><div><p><b>What's wrong:</b> over 92% of the new equipment is delivered but five installations were going to miss the approved end date of 31 October 2026.</p><p><b>What I'd do:</b> stop reporting one percentage for the whole project. Give each of the five its own owner, blocker and date, then get one new end date approved.</p></div></li>
+<li><div><h3>Matrix</h3><p class="dim">One shared HR and finance system for several departments. It went from amber to red.</p></div><div><p><b>What's wrong:</b> testing couldn't start on time and departments may not have enough experts to do it. The first launch was expected to slip by three to six months.</p><p><b>What I'd do:</b> ask each department for named testers and the days they're free. I wouldn't promise a launch date until those names are in the plan.</p></div></li>
+<li><div><h3>Extra prison places</h3><p class="dim">Two projects in the same programme. They were red last year too.</p></div><div><p><b>What's wrong:</b> a key supplier went into administration and both end dates moved by 18 months, from 2029 to 2031.</p><p><b>What I'd do:</b> list the work that supplier was doing, find what can be moved to someone else now and check which other projects depend on them.</p></div></li>
 </ul>
 <p class="src">Based on what was published for March 2026. Things may have moved since then.</p>
 </div></section>
 
+
 <!-- SOLUTION -->
 <section class="band slim left" id="s-plan"><div class="in">
-<h2>My 30-day rescue plan</h2>
-<p class="text">25 of the 34 red projects are redoing their plan or waiting for a decision. So I'd fix those two things first. This is what I'd do with the three projects.</p>
+<h2>What I'd do in 30 days</h2>
+<p class="text">Most red projects need a new plan or a decision, so I'd fix those two things first.</p>
 <div class="wrap" style="margin-top:36px"><table class="risk"><thead><tr><th>When</th><th>Marshall</th><th>Matrix</th><th>Extra prison places</th></tr></thead><tbody id="plan"></tbody></table></div>
-<h3 style="margin-top:52px">How I'd know it worked</h3>
+<h3 style="margin-top:52px">What I'd need from the client</h3>
+<ul class="rows" style="margin-top:22px">
+<li><h3>Marshall</h3><p>Approve one new end date once all five late sites have their own date.</p></li>
+<li><h3>Matrix</h3><p>Ask every department to name its testers and free up their time.</p></li>
+<li><h3>Extra prison places</h3><p>Choose who takes over the supplier's work, with the cost and the date in front of them.</p></li>
+</ul>
+<h3 style="margin-top:52px">How we'd know it worked</h3>
 <ul class="rows" style="margin-top:22px">
 <li><h3>One date</h3><p>Each project has one approved end date and every report shows the same one.</p></li>
-<li><h3>No open questions without a name</h3><p>Every decision has one person who makes it and a day it's needed by.</p></li>
+<li><h3>Every decision has a name</h3><p>One person makes it and there's a day it's needed by.</p></li>
 <li><h3>Progress you can count</h3><p>The weekly update shows sites finished, tests passed or work handed over. It never says "nearly done".</p></li>
 </ul>
-<p class="src">This is the plan I'd recommend from the published information. I haven't worked on these projects.</p>
-</div></section>
-
-<!-- CHECKS -->
-<section class="band try left" id="s-check"><div class="in">
-<h2>The report doesn't always agree with itself</h2>
-<p class="text">I compared the end date in the table with the end date in the written note. For six of the 34 red projects they're different. For another, the table says red and the note says amber.</p>
-<div class="wrap" style="margin-top:32px"><table class="light"><thead><tr><th>Red project</th><th>End date in the table</th><th>End date in the note</th></tr></thead><tbody id="odd"></tbody></table></div>
-<p class="text" style="margin-top:28px">If two people read the same report and leave with different dates, that's the first thing I'd fix.</p>
-</div></section>
-
-<!-- LIST -->
-<section class="band slim left" id="s-list"><div class="in">
-<h2>All 34 red projects</h2>
-<p class="text">Pick a reason to see which projects have it.</p>
-<div class="sets" id="filters"></div>
-<p id="count" aria-live="polite"></p>
-<div class="wrap"><table class="risk"><thead><tr><th>Project</th><th>Department</th><th>End date</th><th>Lifetime cost</th><th>Why it's red</th></tr></thead><tbody id="list"></tbody></table></div>
+<p class="src">This is what I'd recommend from the published information. I haven't worked on these projects.</p>
 </div></section>
 
 <!-- METHOD -->
-<section class="band slim left"><div class="in">
+<section class="band slim left" id="s-how"><div class="in">
 <h2>How I did it</h2>
-<p class="text">I used the official data file with all 189 projects and checked my totals against the published report. The ratings match: 34 red, 109 amber, 29 green and 17 that weren't published.</p>
-<p class="text">The ratings are from the end of March 2026 and each department writes its own notes. Some costs and dates are held back, so they show as "not published" here. When a project gives a range of end dates I show the earliest and the latest.</p>
-<p class="text">I also have a practice project where I plan a rescue from start to finish, with the new launch date and the message to the client.</p>
-<p class="row" style="margin-top:34px"><a class="pill solid" href="booking-app-rescue.html">See the practice rescue</a><a class="pill" href="real-project-rescue.xlsx" download>Download the Excel file</a><a class="pill" href="https://www.gov.uk/government/publications/nista-major-projects-annual-report-2025-26">Open the official data</a></p>
-<p class="src">Contains public sector information licensed under the Open Government Licence v3.0.</p>
+<ul class="rows">
+<li><h3>Clean</h3><p>I used Python to put both years into the same shape. Ratings were split over two columns, some costs and dates had sentences in them and many names were typed in capitals.</p></li>
+<li><h3>Check</h3><p>My totals match the published reports for both years. The number of projects that went from amber to green and from red to green matches too.</p></li>
+<li><h3>Compare</h3><p>I matched projects by their official ID, because names changed between the two files.</p></li>
+</ul>
+<p class="text" style="margin-top:34px">I don't compare costs between the two years. The government changed how it shows prices and says the amounts aren't comparable. My count of projects that left is 43 and the official one is 42, most likely because one project got a new ID.</p>
+<p class="row" style="margin-top:34px"><a class="pill solid" href="https://github.com/Lingeshmv/projects/tree/main/UK-Government-Project-Rescue">See the Python and the data</a><a class="pill" href="real-project-rescue.xlsx" download>Download the Excel file</a><a class="pill" href="booking-app-rescue.html">See my practice rescue</a></p>
+<p class="src">Source: <a href="https://www.gov.uk/government/publications/nista-annual-report-2024-2025">NISTA Annual Report 2024-25</a> and <a href="https://www.gov.uk/government/publications/nista-major-projects-annual-report-2025-26">NISTA Major Projects Annual Report 2025-26</a>, gov.uk. Contains public sector information licensed under the Open Government Licence v3.0.</p>
 </div></section>
 
 <script>
-/* THE NUMBERS. From the NISTA Major Projects Annual Report 2025-26 data file. */
-const ratings=[['Red',34,'#dc3c3d'],['Amber',109,'#fbb315'],['Green',29,'#0aac23'],['Not published',17,'#7f8589']];
-/* share of projects forecast to spend at least 10% less than planned: [rating, projects, out of, colour] */
-const under=[['Red',13,22,'#dc3c3d'],['Amber',40,91,'#fbb315'],['Green',8,28,'#0aac23']];
+/* THE DATA, made by clean_and_compare.ipynb.
+   [project, department, type, rating 2025, rating 2026, end date 2025, end date 2026, days moved, why it's red]
+   R red, A amber, G green, N not published, - not in the list that year */
+const all=[
+["10k Additional Prison Places - New Build","Justice","Infrastructure","A","A","May 2032","May 2032",0,""],
+["2nd Generation UK Search and Rescue Aviation","Transport","Service change","A","G","Dec 2026","Jan 2027",1,""],
+["4th National Lottery Licence","Culture, Media and Sport","Service change","R","A","Dec 2025","May 2026",151,""],
+["A12 Chelmsford to A120 Widening","Transport","Infrastructure","A","-","","",null,""],
+["A400M","Defence","Military","A","-","Dec 2028","",null,""],
+["A417 Air Balloon","Transport","Infrastructure","G","G","Aug 2027","Aug 2027",0,""],
+["A428 Black Cat to Caxton Gibbet","Transport","Infrastructure","G","G","","",null,""],
+["A66 Northern Trans-Pennine","Transport","Infrastructure","A","A","","Nov 2026",null,""],
+["Accelerated Houseblocks","Justice","Infrastructure","A","A","Jul 2028","Nov 2030",844,""],
+["Affordable Homes Programme (AHP)","Housing and Communities","Infrastructure","A","A","Mar 2030","Mar 2030",0,""],
+["Anti-Money Laundering and Asset Recovery (AMLAR)","Home Office","Service change","G","A","Mar 2026","Sep 2027",548,""],
+["Armed Forces Recruiting Programme","Defence","Military","A","A","Apr 2028","Apr 2028",0,""],
+["Armour MBT 2025","Defence","Military","A","R","May 2031","Oct 2032",508,"TS"],
+["Armoured Cavalry 2025","Defence","Military","A","R","Mar 2030","Mar 2030",0,"DT"],
+["Astute Boats 1-7","Defence","Military","A","A","","",null,""],
+["Asylum Accommodation Programme","Home Office","Service change","A","R","Mar 2027","Mar 2027",0,"N"],
+["Asylum Support Accommodation","Home Office","Service change","A","R","Jun 2030","Dec 2029",-175,"P"],
+["Asylum Transformation Programme","Home Office","Service change","A","A","Mar 2027","Mar 2027",0,""],
+["ATS Transformation","Cabinet Office","Service change","A","-","Sep 2027","",null,""],
+["Automotive Transformation Fund (ATF)","Business and Trade","Infrastructure","A","G","Mar 2025","",null,""],
+["BEPPS2","Energy Security and Net Zero","Infrastructure","G","A","Jun 2035","Jun 2035",0,""],
+["Biosecurity, Borders and Trade Programme","Environment, Food and Rural Affairs","Service change","A","-","Mar 2025","",null,""],
+["Boiler Upgrade Scheme","Energy Security and Net Zero","Infrastructure","A","A","Mar 2026","Mar 2030",1461,""],
+["Brimstone 3","Defence","Military","A","A","Dec 2028","Jan 2031",761,""],
+["British Museum - Energy Centre Programme (ECP)","Culture, Media and Sport","Infrastructure","G","G","Dec 2029","Dec 2029",0,""],
+["Brownfield, Infrastructure & Land (BIL)","Housing and Communities","Infrastructure","A","G","Mar 2029","Mar 2031",730,""],
+["Building Our Future Locations Programme","HMRC","Service change","A","G","Apr 2031","Apr 2031",0,""],
+["Building Safety Regulator","Work and Pensions","Service change","G","-","Mar 2025","",null,""],
+["Cefas Infrastructure to Support Future Delivery at Sea","Environment, Food and Rural Affairs","Service change","N","A","Jun 2031","Dec 2031",184,""],
+["Cerberus","Home Office","Service change","A","A","Mar 2030","Mar 2030",0,""],
+["Children's Homes Capital Programme","Education","Infrastructure","-","A","","Mar 2031",null,""],
+["Chinook Capability Sustainment Programme (CSP)","Defence","Military","A","A","Dec 2030","Oct 2030",-61,""],
+["Civil Registration Service Transformation (CReST)","Home Office","Service change","A","A","Mar 2030","Aug 2030",139,""],
+["Civil Service Pensions 2015 Remedy","Cabinet Office","Service change","R","-","Jun 2024","",null,""],
+["Clyde Infrastructure","Defence","Military","A","A","Apr 2032","Apr 2032",0,""],
+["Collections, Packaging and Reforms Programme","Environment, Food and Rural Affairs","Service change","A","A","May 2028","Jun 2028",31,""],
+["Collective Training Transformation Programme","Defence","Military","A","A","Mar 2032","Jun 2040",2993,""],
+["Community Support Programme","Justice","Service change","-","A","","Mar 2029",null,""],
+["Concordis","National Crime Agency","Service change","-","A","","",null,""],
+["Connect to Work","Work and Pensions","Service change","A","G","Mar 2030","Mar 2026",-1461,""],
+["Contact Centre as a Service (CCaaS)","HMRC","Service change","-","A","","Oct 2027",null,""],
+["Continuing the Move to Universal Credit","Work and Pensions","Service change","G","-","Mar 2025","",null,""],
+["Core Production Capability","Defence","Military","R","A","Dec 2043","Dec 2043",0,""],
+["Crowsnest Programme","Defence","Military","G","-","Aug 2025","",null,""],
+["Data for Research and Development (R&D)","Health and Social Care","Service change","A","-","Mar 2025","",null,""],
+["Decommission and Legacy Risk Migration (DLRM)","Justice","Technology","A","A","Mar 2028","Sep 2028",183,""],
+["Defence Estate Optimisation","Defence","Military","A","A","Mar 2041","Mar 2041",0,""],
+["Digital Planning Programme","Housing and Communities","Service change","A","A","Mar 2027","Mar 2030",1095,""],
+["Digitising Social Care","Health and Social Care","Service change","G","-","Mar 2025","",null,""],
+["Dreadnought","Defence","Military","N","N","","",null,""],
+["Drive 35","Business and Trade","Infrastructure","-","G","","Apr 2030",null,""],
+["Drug Testing Services","Justice","Service change","A","-","Oct 2025","",null,""],
+["E7 Wedgetail","Defence","Military","R","R","Dec 2027","Jul 2030",913,"SH"],
+["Early Years Childcare Reform Programme","Education","Service change","A","G","Dec 2028","Dec 2028",0,""],
+["East Coast Cluster (ECC)","Energy Security and Net Zero","Infrastructure","N","N","","",null,""],
+["East Coast Digital Programme","Transport","Infrastructure","A","R","Oct 2030","Oct 2030",0,"P"],
+["East Coast Mainline Programme","Transport","Infrastructure","A","R","Jun 2026","May 2027",335,"P"],
+["East West Rail Connection State 1","Transport","Infrastructure","A","N","Sep 2025","",null,""],
+["East West Rail Connection State 2 and 3","Transport","Infrastructure","A","A","Oct 2030","Dec 2037",2640,""],
+["Echo 2 Programme","Foreign Office","Technology","G","-","Mar 2025","",null,""],
+["Electoral Integrity Programme","Housing and Communities","Service change","G","-","Mar 2025","",null,""],
+["Electronic Monitoring Expansion","Justice","Service change","A","A","Nov 2025","Jun 2026",197,""],
+["Emergency Services Mobile Communications","Home Office","Technology","A","A","May 2030","Nov 2030",213,""],
+["Enterprise Customer Relationship Management (eCRM)","HMRC","Service change","-","A","","Mar 2030",null,""],
+["Enterprise Tax Management Platform (ETMP)","HMRC","Service change","A","A","Mar 2030","May 2030",61,""],
+["EU Delivery Programme","Environment, Food and Rural Affairs","Service change","-","A","","Sep 2028",null,""],
+["Euro 2028","Culture, Media and Sport","Service change","A","A","Mar 2030","Mar 2031",365,""],
+["European Common Radar System Mk 2","Defence","Military","A","A","Aug 2032","Dec 2034",882,""],
+["Evolve: End User Computer Service (EUCS)","Justice","Technology","G","G","Mar 2026","Oct 2026",202,""],
+["Evolve: Voice & Video","Justice","Technology","A","G","Nov 2027","Jul 2028",227,""],
+["Evolve: WAN/LAN (Networks)","Justice","Technology","A","G","Aug 2028","Dec 2028",121,""],
+["Falcon Programme","Cabinet Office","Service change","R","A","Mar 2026","Dec 2026",275,""],
+["Families First Partnership Programme","Education","Service change","-","A","","Mar 2029",null,""],
+["Farming and Countryside Programme","Environment, Food and Rural Affairs","Service change","R","R","Dec 2028","Dec 2028",0,"P"],
+["FE Capital Transformation","Education","Infrastructure","A","A","Mar 2026","Sep 2029",1279,""],
+["Federated Data Platform","Health and Social Care","Service change","G","G","Mar 2032","Mar 2032",0,""],
+["Fleet Solid Support","Defence","Military","A","A","Mar 2033","Jul 2033",119,""],
+["Flood and Coastal Erosion Risk Management","Environment, Food and Rural Affairs","Infrastructure","A","G","Mar 2026","Mar 2026",0,""],
+["Flood and Coastal Risk Management (FCRM) Investment Programme 2026-2029","Environment, Food and Rural Affairs","Infrastructure","-","A","","Mar 2029",null,""],
+["Fraud and Cyber Crime Reporting and Analysis Service","Home Office","Service change","R","G","Nov 2025","Jun 2026",202,""],
+["Fraud Reform","Home Office","Service change","G","-","Mar 2025","",null,""],
+["Free Breakfast Clubs","Education","Service change","-","N","","",null,""],
+["Freeports","Housing and Communities","Infrastructure","A","A","Dec 2027","Apr 2030",826,""],
+["Frontline Digitisation","Health and Social Care","Technology","A","A","Mar 2026","Mar 2026",0,""],
+["Future Air Dominance System","Defence","Military","-","R","","Aug 2045",null,"MD"],
+["Future Border and Immigration System Programme (FBIS)","Home Office","Service change","A","A","Mar 2027","Mar 2027",0,""],
+["Future Combat Air System","Defence","Military","R","R","","",null,"MDT"],
+["Future Cruise Anti Ship Weapon (FCASW)","Defence","Military","A","A","Apr 2043","Mar 2070",9802,""],
+["Future Materials Campus","Defence","Military","N","N","","",null,""],
+["Future NHS Workforce Solution Transformation Programme","Health and Social Care","Technology","G","A","Jan 2031","Feb 2031",28,""],
+["Future Population and Migration Statistics (FPMS) Programme","Office for National Statistics","Service change","A","-","Jun 2025","",null,""],
+["Future Service Programme","Cabinet Office","Technology","A","N","Sep 2026","Dec 2026",92,""],
+["Future Suppliers Services","Home Office","Service change","G","-","May 2025","",null,""],
+["GBE-N SMR Programme","Energy Security and Net Zero","Infrastructure","N","N","","",null,""],
+["Geological Disposal Facility","Energy Security and Net Zero","Infrastructure","R","R","Mar 2050","Mar 2050",0,"M"],
+["GOV.UK One Login","Science, Innovation and Technology","Service change","A","A","Mar 2028","Mar 2028",0,""],
+["Government Hubs and Whitehall Campus Programme","Cabinet Office","Service change","A","-","Mar 2030","",null,""],
+["Great British Energy","Energy Security and Net Zero","Infrastructure","-","A","","Oct 2026",null,""],
+["Green Heat Network Fund","Energy Security and Net Zero","Infrastructure","G","G","Mar 2030","Mar 2030",-2,""],
+["Grenfell Site and Programme","Housing and Communities","Infrastructure","A","A","Mar 2031","Apr 2031",30,""],
+["Ground Based Air Defence (GBAD)","Defence","Military","A","A","Dec 2033","Dec 2033",0,""],
+["Health Transformation Programme","Work and Pensions","Service change","A","A","Sep 2029","Sep 2029",0,""],
+["Higher Technical Education","Education","Service change","A","-","May 2025","",null,""],
+["HMCTS Reform","Justice","Service change","G","-","Mar 2025","",null,""],
+["HMRC Northern Ireland Delivery Programme","HMRC","Technology","A","A","Mar 2027","Mar 2027",0,""],
+["Home Office Biometrics (HOB) Programme","Home Office","Technology","A","A","Dec 2026","Dec 2026",0,""],
+["Home Upgrade Grant and Local Authority Delivery (HULA) schemes","Energy Security and Net Zero","Service change","A","-","Sep 2025","",null,""],
+["Housing Infrastructure Fund","Housing and Communities","Infrastructure","A","A","Mar 2028","Mar 2028",0,""],
+["HS2 Phase 1","Transport","Infrastructure","R","R","","",null,"P"],
+["Hydrogen Allocation Round 1 (HAR1)","Energy Security and Net Zero","Infrastructure","A","A","Jun 2042","Jun 2042",0,""],
+["Hydrogen Allocation Round 2","Energy Security and Net Zero","Infrastructure","-","R","","Dec 2041",null,"D"],
+["HyNet Cluster","Energy Security and Net Zero","Infrastructure","N","N","","",null,""],
+["Immigration Platform Technologies (IPT)","Home Office","Technology","A","-","May 2025","",null,""],
+["Immigration Removal Centre (IRC) Expansion Programme","Home Office","Infrastructure","A","A","","Mar 2031",null,""],
+["Integrated Data Programme (IDP)","Office for National Statistics","Service change","R","-","Mar 2026","",null,""],
+["Integrated Single Financial Environment","Health and Social Care","Technology","A","G","Oct 2024","Mar 2026",516,""],
+["Joint Crypt Key Programme","Defence","Technology","N","N","","",null,""],
+["Land Environment Tactical Communication and Information Systems","Defence","Military","R","A","Dec 2035","Dec 2035",0,""],
+["Land Intelligence, Surveillance, Target Acquisition and Reconnaissance (ISTAR)","Defence","Military","R","A","Dec 2027","May 2033",1949,""],
+["Law Enforcement Data Service","Home Office","Technology","A","A","Mar 2026","Dec 2026",275,""],
+["Levelling Up Fund","Housing and Communities","Infrastructure","A","-","Mar 2028","",null,""],
+["Levelling Up Home Building Fund","Housing and Communities","Infrastructure","G","G","Mar 2032","Mar 2032",0,""],
+["Lifelong Learning Entitlement","Education","Service change","A","A","","Mar 2027",null,""],
+["Lightning Programme","Defence","Military","A","G","Mar 2026","Mar 2026",0,""],
+["Livestock Information Transformation","Environment, Food and Rural Affairs","Service change","A","R","","Mar 2029",null,"P"],
+["Local Land Charges (LLC) Programme","Land Registry","Service change","A","A","Mar 2027","Dec 2028",639,""],
+["Low Cost Nuclear Programme (Rolls Royce SMRs Challenge)","Energy Security and Net Zero","Infrastructure","G","-","Mar 2025","",null,""],
+["Lower Thames Crossing","Transport","Infrastructure","A","A","Apr 2034","Jul 2035",467,""],
+["Making Tax Digital","HMRC","Technology","A","A","Mar 2029","Mar 2029",0,""],
+["Manchester Digital Campus","Cabinet Office","Infrastructure","A","A","Dec 2030","Dec 2032",721,""],
+["Manston Transformation Programme","Home Office","Service change","A","-","Mar 2029","",null,""],
+["Maritime Capabilities Replacement Programme","Home Office","Service change","N","N","","",null,""],
+["Marshall","Defence","Military","A","R","Oct 2026","Oct 2026",0,"DS"],
+["Martlet","Defence","Military","G","-","Dec 2025","",null,""],
+["Matrix Cluster Transformation","Science, Innovation and Technology","Service change","A","R","Nov 2027","Nov 2027",-3,"PTH"],
+["Mechanised Infantry Programme","Defence","Military","A","A","Mar 2033","Sep 2033",162,""],
+["Mensa","Defence","Military","A","A","","",null,""],
+["Met Office Supercomputer Programme","Science, Innovation and Technology","Technology","A","A","Jul 2032","Jul 2032",0,""],
+["Meteor","Defence","Military","A","-","Dec 2048","",null,""],
+["Midland Main Line Electrification (MMLE) Programme","Transport","Infrastructure","A","-","Dec 2032","",null,""],
+["Midlands Rail Hub","Transport","Infrastructure","A","A","Dec 2040","Dec 2040",0,""],
+["Mine Hunting Capability","Defence","Military","R","R","Mar 2034","Mar 2034",0,"N"],
+["Mobile Fires Platform","Defence","Military","-","A","","",null,""],
+["Moderna Strategic Partnership Programme","Health and Social Care","Service change","A","N","","",null,""],
+["MODNET Evolve","Defence","Technology","A","G","","Jul 2026",null,""],
+["Multi Role Strike Ship","Defence","Military","A","R","Jan 2040","Jan 2040",0,"PMD"],
+["National Biosecurity Centre (Weybridge)","Environment, Food and Rural Affairs","Infrastructure","A","G","Sep 2036","Sep 2036",0,""],
+["National Strategic Automatic Number Plate Recognition Platform (NSAP)","Home Office","Service change","A","A","Mar 2028","Mar 2030",730,""],
+["National Tutoring Programme","Education","Service change","G","-","Mar 2025","",null,""],
+["National Underground Asset Register (NUAR)","Science, Innovation and Technology","Service change","A","-","Mar 2026","",null,""],
+["Natural History Museum Unlocked","Culture, Media and Sport","Infrastructure","A","A","Sep 2031","Sep 2031",0,""],
+["Nature for Climate Fund","Environment, Food and Rural Affairs","Infrastructure","R","A","Jun 2025","Mar 2025",-88,""],
+["Naval Support Integrated Global Network (NSIGN)","Defence","Military","A","A","Mar 2030","Dec 2029",-83,""],
+["New Hospital Programme","Health and Social Care","Infrastructure","A","A","Apr 2046","Apr 2046",0,""],
+["New Medium Helicopter","Defence","Military","A","A","Sep 2032","May 2037",1704,""],
+["New Style of IT Deployed","Defence","Technology","R","R","Mar 2029","Mar 2029",0,"PMH"],
+["Next Generation Communication Network","Defence","Technology","A","R","Dec 2030","Mar 2030",-261,"PM"],
+["NHS Digital Transformation of Screening","Health and Social Care","Service change","A","A","Mar 2033","Mar 2033",-1,""],
+["NO2 Programme","Environment, Food and Rural Affairs","Infrastructure","R","A","Dec 2027","Mar 2026",-640,""],
+["Northern Ireland","Environment, Food and Rural Affairs","Service change","A","G","Mar 2026","Feb 2026",-48,""],
+["Northern Powerhouse Rail","Transport","Infrastructure","R","A","Dec 2045","Dec 2051",2193,""],
+["NS&I Transformation","Treasury","Service change","R","R","Mar 2028","",null,"PMD"],
+["Open Networks Programme","Science, Innovation and Technology","Infrastructure","G","-","Mar 2025","",null,""],
+["Passport Transformation Programme","Home Office","Service change","A","-","Jul 2025","",null,""],
+["Pensions Dashboard Programme","Work and Pensions","Technology","A","A","Mar 2027","Mar 2027",0,""],
+["PFI Prison Expiry and Transfer Tranche 2","Justice","Service change","A","G","Oct 2026","Jul 2026",-92,""],
+["PFI Prison Expiry and Transfer Tranche 3","Justice","Service change","A","A","Jan 2028","Jul 2029",550,""],
+["Police National Database (PND)","Home Office","Technology","R","A","Mar 2026","Oct 2027",575,""],
+["Post Office - Transformation","Business and Trade","Technology","N","A","","Mar 2032",null,""],
+["Prison places: Category D","Justice","Infrastructure","R","R","Sep 2029","Mar 2031",546,"S"],
+["Prison places: houseblocks and refurbishment","Justice","Infrastructure","R","R","Aug 2029","Feb 2031",549,"S"],
+["Prisoner Education Services","Justice","Service change","A","A","Dec 2025","Jan 2027",396,""],
+["Project Gigabit","Science, Innovation and Technology","Infrastructure","A","A","Dec 2030","Dec 2032",731,""],
+["Property Transformation Programme","Justice","Service change","A","A","Sep 2028","Sep 2028",0,""],
+["Protector","Defence","Military","R","R","Jun 2026","Jun 2030",1461,"PDTH"],
+["Public Ownership Transition Programme","Transport","Service change","A","A","Dec 2027","Dec 2027",0,""],
+["Public Sector Decarbonisation Scheme","Energy Security and Net Zero","Infrastructure","A","A","Mar 2028","Mar 2028",0,""],
+["Radiological and Nuclear Change Programme (RNCP)","Home Office","Service change","N","N","","",null,""],
+["Rail Reform: Great British Railways","Transport","Service change","-","R","","",null,"D"],
+["Rail Sector Transformation Programme","Transport","Service change","A","-","","",null,""],
+["Rapid Charging Fund","Transport","Infrastructure","N","-","Apr 2028","",null,""],
+["Rapid Deployment Cells Project","Justice","Infrastructure","A","A","Feb 2028","Jul 2028",154,""],
+["Redevelopment Euston Conventional Station (RECS)","Transport","Infrastructure","N","N","","",null,""],
+["Remediation Portfolio (unsafe cladding)","Housing and Communities","Infrastructure","A","R","Mar 2036","Mar 2036",0,"M"],
+["Replacement Analytical Project","Energy Security and Net Zero","Infrastructure","R","-","Oct 2032","",null,""],
+["Residential Property Tribunal","Justice","Service change","-","A","","Mar 2028",null,""],
+["Review of Electricity Market Arrangements (REMA)","Energy Security and Net Zero","Service change","A","G","Dec 2035","Apr 2026",-3532,""],
+["ROSA Renewal Project","Cabinet Office","Technology","G","-","Mar 2025","",null,""],
+["School Rebuilding Programme","Education","Infrastructure","A","A","","",null,""],
+["School-based nurseries","Education","Infrastructure","-","A","","Sep 2029",null,""],
+["Sea Venom","Defence","Military","G","-","Dec 2029","",null,""],
+["Secure Children's Homes Commissioning","Justice","Service change","A","G","Mar 2026","Apr 2026",30,""],
+["Sellafield Product and Residue Store Retreatment Plant Project","Energy Security and Net Zero","Infrastructure","G","A","Apr 2030","Jun 2031",449,""],
+["Service Modernisation Programme","Work and Pensions","Service change","A","A","Mar 2033","Mar 2033",0,""],
+["Shared Rural Network","Science, Innovation and Technology","Infrastructure","A","G","Mar 2040","Feb 2041",337,""],
+["Single Customs Platform","HMRC","Technology","A","-","Mar 2027","",null,""],
+["SIXEP Continuity Plant","Energy Security and Net Zero","Infrastructure","G","G","Jan 2031","Oct 2031",271,""],
+["Sizewell C Project","Energy Security and Net Zero","Infrastructure","N","N","","",null,""],
+["Skills Bootcamps","Work and Pensions","Service change","A","A","May 2026","May 2026",0,""],
+["Skynet 6","Defence","Technology","R","R","Dec 2041","Dec 2041",0,"MDSH"],
+["Small Secure Houseblocks","Justice","Infrastructure","R","A","Dec 2027","Oct 2028",316,""],
+["Smart Metering Implementation Programme","Energy Security and Net Zero","Infrastructure","A","A","Dec 2030","Dec 2030",0,""],
+["Social Housing Decarbonisation Fund","Energy Security and Net Zero","Infrastructure","A","A","Oct 2028","Mar 2030",546,""],
+["Spearcap 3","Defence","Military","R","R","Sep 2056","Dec 2047",-3186,"PDTH"],
+["Spearfish Upgrade Programme","Defence","Military","N","N","","",null,""],
+["Spherical Tokamak for Energy Production","Energy Security and Net Zero","Infrastructure","A","A","Apr 2045","Apr 2045",0,""],
+["Strategic Sites Accelerator (SSA)","Business and Trade","Infrastructure","-","A","","Mar 2030",null,""],
+["Submarine Dismantling","Defence","Military","A","R","Mar 2027","Oct 2028",580,"TS"],
+["Submarine Waterfront Infrastructure","Defence","Infrastructure","R","R","","May 2031",null,"PM"],
+["Submersible Ship Nuclear AUKUS","Defence","Military","A","A","","Apr 2043",null,""],
+["Synergy Programme","Work and Pensions","Service change","R","A","Dec 2028","Jan 2029",33,""],
+["T-Levels","Education","Service change","A","A","Sep 2028","Sep 2028",0,""],
+["Teacher Development Reform Programme","Education","Service change","G","-","Feb 2026","",null,""],
+["Terrestrial Natural Capital Ecosystem Assessment","Environment, Food and Rural Affairs","Service change","A","A","Mar 2029","Mar 2029",0,""],
+["Teutates","Defence","Military","N","N","Mar 2064","Jul 2030",-12327,""],
+["Tokyo New Build, Remodelling and Refurbishment","Foreign Office","Infrastructure","A","A","Dec 2031","Dec 2031",0,""],
+["Towns Fund","Housing and Communities","Infrastructure","A","-","Mar 2026","",null,""],
+["Trader Support Service","HMRC","Service change","G","-","Jun 2025","",null,""],
+["Transforming Public Procurement","Cabinet Office","Service change","G","G","Mar 2026","Mar 2026",0,""],
+["Transpennine Route Upgrade","Transport","Infrastructure","A","A","Oct 2041","Oct 2041",0,""],
+["Type 26 Global Combat Ship Programme","Defence","Military","A","A","May 2035","Jan 2037",641,""],
+["Type 31 frigates","Defence","Military","R","R","May 2030","Jul 2033",1157,"MDT"],
+["UK Health Security Campus","Health and Social Care","Infrastructure","N","N","","",null,""],
+["UK Holocaust Memorial","Housing and Communities","Infrastructure","R","R","","",null,"D"],
+["Unity Programme","HMRC","Service change","A","R","Dec 2027","Apr 2028",121,"PH"],
+["VOA Business Systems Transformation (BST) Council Tax","Valuation Office Agency","Service change","A","-","Jun 2025","",null,""],
+["VOA NextGen Rating Programme","Valuation Office Agency","Service change","A","A","Apr 2030","Apr 2030",0,""],
+["Warm Homes Agency","Energy Security and Net Zero","Service change","-","R","","Dec 2027",null,"P"],
+["Warm Homes: Local Grant","Energy Security and Net Zero","Infrastructure","N","A","Sep 2028","Sep 2028",0,""],
+["Workplace Services Transformation Programme","Cabinet Office","Service change","A","-","Apr 2025","",null,""],
+["Workplace Transformation","Work and Pensions","Service change","A","A","Mar 2030","Mar 2031",365,""],
+["Youth Investment Fund","Culture, Media and Sport","Infrastructure","A","A","Mar 2026","Mar 2028",731,""]];
 const reasons={P:'The plan is being redone',D:'Waiting for a decision',M:"Money isn't settled",T:'Testing or technical problems',S:'Supplier problems',H:'Not enough people',N:'No clear reason published'};
-/* [project, department, end date, lifetime cost in £m, reasons] */
-const red=[
-['Livestock Information Transformation','Defra','Mar 2029 to Mar 2030',525.5,'P'],
-['Farming and Countryside Programme','Defra','Dec 2028',25494.95,'P'],
-['Warm Homes Agency','Energy','Dec 2027',276.69,'P'],
-['Geological Disposal Facility','Energy','Jan 2050 to Mar 2060',null,'M'],
-['Hydrogen Allocation Round 2','Energy','Dec 2041',9427.02,'D'],
-['HS2 Phase 1','Transport','',null,'P'],
-['East Coast Digital Programme','Transport','Oct 2030',3030.39,'P'],
-['East Coast Mainline Programme','Transport','May 2027',1276.49,'P'],
-['Rail Reform: Great British Railways','Transport','',null,'D'],
-['Matrix Cluster Transformation','Science and Technology','Nov 2027',889.81,'PTH'],
-['Unity Programme','HMRC','Apr 2028',245.97,'PH'],
-['NS&I Transformation','Treasury','',null,'PMD'],
-['Asylum Support Accommodation','Home Office','Dec 2029',null,'P'],
-['Asylum Accommodation Programme','Home Office','Mar 2027',null,'N'],
-['Remediation Portfolio (unsafe cladding)','Housing','Mar 2036',9726.6,'M'],
-['UK Holocaust Memorial','Housing','',141.87,'D'],
-['Protector','Defence','Jun 2030',1732.77,'PDTH'],
-['Multi Role Strike Ship','Defence','Jan 2040',null,'PMD'],
-['Future Air Dominance System','Defence','Aug 2045',null,'MD'],
-['Skynet 6','Defence','Dec 2041',null,'MDSH'],
-['Submarine Waterfront Infrastructure','Defence','May 2031',2230.52,'PM'],
-['Armour MBT 2025','Defence','Oct 2032',1979.22,'TS'],
-['Next Generation Communication Network','Defence','Mar 2030',null,'PM'],
-['Marshall','Defence','Oct 2026',1997.56,'DS'],
-['Spearcap 3','Defence','Dec 2047',null,'PDTH'],
-['New Style of IT Deployed','Defence','Mar 2029',1598.79,'PMH'],
-['Armoured Cavalry 2025','Defence','Mar 2030',8935.68,'DT'],
-['E7 Wedgetail','Defence','Jul 2030',2128.05,'SH'],
-['Mine Hunting Capability','Defence','Mar 2034',null,'N'],
-['Future Combat Air System','Defence','',null,'MDT'],
-['Type 31 frigates','Defence','Jul 2033',null,'MDT'],
-['Submarine Dismantling','Defence','Oct 2028',541.73,'TS'],
-['Prison places: houseblocks and refurbishment','Justice','Feb 2031',null,'S'],
-['Prison places: Category D','Justice','Mar 2031',null,'S']];
-const odd=[['Protector','30 June 2030','30 June 2026'],['Type 31 frigates','31 July 2033','31 May 2030'],['E7 Wedgetail','1 July 2030','31 December 2027'],['Armour MBT 2025','11 October 2032','22 May 2031'],['New Style of IT Deployed','31 March 2029','30 April 2030'],['Next Generation Communication Network','25 March 2030','30 August 2030']];
-
 /* the rescue plan: [when, Marshall, Matrix, extra prison places] */
-const plan=[
-['Week 1: get the facts','List the five late sites. Write down what blocks each one and who owns it.','List every test that hasn\'t started and the skills it needs.','List all the work the supplier was doing and how far it got.'],
-['Week 2: fix the plan','Set a date for each site with the team that does the work.','Get named testers and free days from each department.','Sort the work into three groups: move to someone else, wait or stop.'],
-['Week 3: get the decision','Take one new end date to the approval committee, with the cost of waiting.','Start with the department that\'s ready first. Agree what must pass before launch.','Take the supplier options to the decision maker, with a cost and a date for each.'],
-['Week 4: report it','Report how many of the five sites are left, every week.','Set the launch date from the test results.','Publish the new dates and check them every week with the new supplier.']];
+const plan=[["Week 1: get the facts", "List the five late sites. Write down what blocks each one and who owns it.", "List every test that hasn't started and the skills it needs.", "List all the work the supplier was doing and how far it got."],
+["Week 2: fix the plan", "Set a date for each site with the team that does the work.", "Get named testers and free days from each department.", "Sort the work into three groups: move to someone else, wait or stop."],
+["Week 3: get the decision", "Take one new end date to the approval committee, with the cost of waiting.", "Start with the department that's ready first. Agree what must pass before launch.", "Take the supplier options to the decision maker, with a cost and a date for each."],
+["Week 4: report it", "Report how many of the five sites are left, every week.", "Set the launch date from the test results.", "Publish the new dates and check them every week with the new supplier."]];
+const names={R:'Red',A:'Amber',G:'Green',N:'Not published'},colour={R:'#dc3c3d',A:'#fbb315',G:'#0aac23',N:'#7f8589','-':'#5b6166'},order=['R','A','G','N'];
 
-const $=i=>document.getElementById(i),pc=(a,b)=>Math.round(a/b*100);
-const money=m=>m==null?'Not published':m>=1000?'£'+(m/1000).toFixed(1)+'bn':'£'+Math.round(m)+'m';
-$('bn').textContent='£'+Math.round(red.reduce((s,r)=>s+(r[3]||0),0)/1000)+'bn';
-$('rag').innerHTML=ratings.map(([n,v,c])=>`<i style="flex:${v};background:${c}" title="${n}: ${v} projects (${pc(v,189)}%)"></i>`).join('');
-$('key').innerHTML=ratings.map(([n,v,c])=>`<li><i style="background:${c}"></i><b>${v}</b> ${n.toLowerCase()}</li>`).join('');
-const has=k=>red.filter(r=>r[4].includes(k));
-const bar=(n,w,l,c,t)=>`<div class="bar" title="${t}"><span>${n}</span><div><i style="width:calc((100% - 72px)*${w});background:${c}"></i><b>${l}</b></div></div>`;
-const order=Object.keys(reasons),most=has('P').length;
-$('why').innerHTML=order.map(k=>bar(reasons[k],has(k).length/most,has(k).length,k=='N'?'#7f8589':'var(--coral)',has(k).map(r=>r[0]).join(', '))).join('');
-$('spend').innerHTML=under.map(([n,a,b,c])=>bar(n,a/b/.6,pc(a,b)+'%',c,`${a} of ${b} ${n.toLowerCase()} projects`)).join('');
+const $=i=>document.getElementById(i),pc=(a,b)=>b?Math.round(a/b*100):0;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const many=n=>n+(n==1?' project':' projects');
+const count=(l,col,k)=>l.filter(r=>r[col]==k).length;
+const listed=(l,col)=>l.filter(r=>r[col]!='-').length;
+
+/* the short version */
+const later=all.filter(r=>r[7]>31).map(r=>r[7]).sort((a,b)=>a-b),mid=(later[Math.floor((later.length-1)/2)]+later[Math.ceil((later.length-1)/2)])/2;
+$('pair').innerHTML=[['Projects',listed(all,4),'was '+listed(all,3)],['Red projects',count(all,4,'R'),'was '+count(all,3,'R')],['Share that are red',pc(count(all,4,'R'),listed(all,4))+'%','was '+pc(count(all,3,'R'),listed(all,3))+'%'],['Months of delay',Math.round(mid/30.44),'usual slip when a date moved later']].map(([a,b,c])=>`<li><p>${a}</p><strong>${b}</strong><small>${c}</small></li>`).join('');
+
+/* the dashboard */
+let band=null;
+const fill=(id,col,first)=>$(id).innerHTML=`<option value="">${first}</option>`+[...new Set(all.map(r=>r[col]))].sort().map(v=>`<option>${esc(v)}</option>`).join('');
+fill('dep',1,'All departments');fill('cat',2,'All types');
+$('key').innerHTML=order.map(k=>`<li><i style="background:${colour[k]}"></i>${names[k]}</li>`).join('');
+const rating=k=>k=='-'?'':names[k];
+function draw(){
+ const l=all.filter(r=>(!$('dep').value||r[1]==$('dep').value)&&(!$('cat').value||r[2]==$('cat').value));
+ $('years').innerHTML=[['March 2025',3],['March 2026',4]].map(([y,c])=>{const n=listed(l,c);
+  return `<span>${y}<br><small class="dim">${many(n)}</small></span><div class="stack" role="img" aria-label="${y}: ${order.map(k=>count(l,c,k)+' '+names[k].toLowerCase()).join(', ')}">${order.map(k=>{const v=count(l,c,k);return v?`<b class="${k}" style="flex:${v};background:${colour[k]}" title="${names[k]}: ${v} (${pc(v,n)}%)">${v}</b>`:''}).join('')}</div>`}).join('');
+ flow(l);list(l)}
+function flow(l){
+ const W=$('flow').clientWidth,small=W<600,H=small?460:520,side=small?98:170,gap=16,bw=14,x0=side,x1=W-side;
+ const L=[...order,'-'].filter(k=>count(l,3,k)),R=[...order,'-'].filter(k=>count(l,4,k));
+ if(!l.length){$('flow').innerHTML='';return}
+ const u=(H-gap*(Math.max(L.length,R.length)-1))/l.length,pos=(ks,c)=>{let y=0;const o={};ks.forEach(k=>{const h=count(l,c,k)*u;o[k]={y,h,n:count(l,c,k)};y+=h+gap});return o};
+ const a=pos(L,3),b=pos(R,4),ya={},yb={};L.forEach(k=>ya[k]=a[k].y);R.forEach(k=>yb[k]=b[k].y);
+ let s='';
+ const label=(k,p,x,end,none)=>{const t=k=='-'?none:small&&k=='N'?'Hidden':names[k];s+=`<rect x="${end?x:x-bw}" y="${p.y}" width="${bw}" height="${Math.max(p.h,2)}" rx="4" fill="${colour[k]}"/><text x="${end?x+bw+10:x-bw-10}" y="${p.y+p.h/2+5}" text-anchor="${end?'start':'end'}">${p.n} <tspan class="s">${t}</tspan></text>`};
+ L.forEach(i=>R.forEach(j=>{const n=l.filter(r=>r[3]==i&&r[4]==j).length;if(!n)return;
+  const h=n*u,p=ya[i],q=yb[j],m=(x0+x1)/2;ya[i]+=h;yb[j]+=h;
+  const from=i=='-'?'New this year':names[i]+' last year',to=j=='-'?'left the list':names[j].toLowerCase()+' now';
+  s+=`<path tabindex="0" role="button" data-b="${i+j}" class="${band==i+j?'on':''}" aria-label="${from}, ${to}: ${many(n)}" fill="${colour[j]}" d="M${x0} ${p}C${m} ${p} ${m} ${q} ${x1} ${q}V${q+h}C${m} ${q+h} ${m} ${p+h} ${x0} ${p+h}Z"/>`}));
+ L.forEach(k=>label(k,a[k],x0,0,'New'));R.forEach(k=>label(k,b[k],x1,1,'Left'));
+ $('flow').innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}">${s}</svg><div id="tip" hidden></div>`;
+ document.querySelectorAll('#flow path').forEach(p=>{
+  const pick=()=>{band=band==p.dataset.b?null:p.dataset.b;draw()};
+  p.onclick=pick;p.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();const k=p.dataset.b;pick();document.querySelector(`[data-b="${k}"]`)?.focus()}};
+  p.onpointermove=e=>{const t=$('tip'),o=$('flow').getBoundingClientRect();t.hidden=false;t.textContent=p.getAttribute('aria-label');t.style.left=Math.max(0,Math.min(e.clientX-o.left+14,W-t.offsetWidth))+'px';t.style.top=e.clientY-o.top-48+'px'};
+  p.onpointerleave=()=>$('tip').hidden=true})}
+function list(l){
+ const s=band?l.filter(r=>r[3]+r[4]==band):l,dot=k=>k=='-'?'':`class="dot" style="--c:${colour[k]}"`;
+ $('count').textContent=many(s.length)+(band?': '+(band[0]=='-'?'new this year':names[band[0]].toLowerCase()+' last year')+', '+(band[1]=='-'?'left the list':names[band[1]].toLowerCase()+' now'):'');
+ $('clear').hidden=!band;
+ $('list').innerHTML=s.map(r=>`<tr><th>${esc(r[0])}</th><td data-h="Department">${esc(r[1])}</td><td data-h="March 2025"><span ${dot(r[3])}>${rating(r[3])||'Not in the list yet'}</span></td><td data-h="March 2026"><span ${dot(r[4])}>${rating(r[4])||'Left the list'}</span></td><td data-h="End date last year">${r[3]=='-'?'':r[5]||'Not published'}</td><td data-h="End date now">${r[4]=='-'?'':r[6]||'Not published'}</td></tr>`).join('')}
+$('dep').onchange=$('cat').onchange=()=>{band=null;draw()};
+$('clear').onclick=()=>{band=null;draw()};
+$('reset').onclick=()=>{band=null;$('dep').value=$('cat').value='';draw()};
+let wide=0;new ResizeObserver(()=>{const w=$('flow').clientWidth;if(w!=wide){wide=w;draw()}}).observe($('flow'));
+
+/* why projects are red */
+const has=k=>all.filter(r=>r[8].includes(k)),most=has('P').length;
+$('why').innerHTML=Object.keys(reasons).map(k=>`<div class="bar" title="${esc(has(k).map(r=>r[0]).join(', ')).replace(/"/g,'&quot;')}"><span>${reasons[k]}</span><div><i style="width:calc((100% - 72px)*${has(k).length/most});background:${k=='N'?'#7f8589':'var(--coral)'}"></i><b>${has(k).length}</b></div></div>`).join('');
 $('plan').innerHTML=plan.map(r=>`<tr><th>${r[0]}</th><td data-h="Marshall">${r[1]}</td><td data-h="Matrix">${r[2]}</td><td data-h="Extra prison places">${r[3]}</td></tr>`).join('');
-$('odd').innerHTML=odd.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
-$('filters').innerHTML=[['','All']].concat(Object.entries(reasons)).map(([k,n])=>`<button class="pill" data-k="${k}">${n}</button>`).join('');
-const show=k=>{const l=k?has(k):red;
- $('count').textContent=l.length+(l.length==1?' project':' projects');
- $('list').innerHTML=l.map(r=>`<tr><th>${r[0]}</th><td data-h="Department">${r[1]}</td><td data-h="End date">${r[2]||'Not published'}</td><td data-h="Lifetime cost">${money(r[3])}</td><td data-h="Why it's red">${[...r[4]].map(x=>reasons[x]).join('<br>')}</td></tr>`).join('');
- document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k))};
-document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>show(b.dataset.k));show('');
 </script>
 </body></html>
