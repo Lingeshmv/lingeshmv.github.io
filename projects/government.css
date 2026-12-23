@@ -1,0 +1,12 @@
+/* Bold blue look for the government project page only. Change the colours here. */
+:root{--page:#fff;--hero:#2447d6;--on-hero:#fff;--chip:#fff;--on-chip:#2447d6;--card:#edf1ff;--band:#e6ebff;--deep:#1a2f8f;--accent:#2447d6}
+body{--bg:var(--page);--ink:#14181c;--dim:#4a5359;--line:#14181c2e;--coral:var(--accent);--on-coral:#fff;color-scheme:light;background:var(--bg);color:var(--ink)}
+.top,.open{background:var(--hero);color:var(--on-hero)}.open{border-radius:0 0 clamp(32px,5vw,72px) clamp(32px,5vw,72px)}
+.made{background:var(--chip);color:var(--on-chip)}
+.pair li{background:var(--card)}
+.tools select{background:var(--card);color:var(--ink);border-color:#5b6166}
+.white{background:var(--band);color:var(--ink)}.try{background:var(--deep);color:#fff}.try .light th,.try .light td{border-color:#ffffff45}.try .light thead th{color:#fff}
+.pill:hover{background:var(--ink);color:#fff}.top .pill:hover{background:var(--on-hero);color:var(--hero)}
+.pill.solid,.pill.solid:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+#flow path{opacity:.5}#flow path:focus-visible{stroke:#14181c}#tip{background:#14181c;color:#fff}
+a:focus-visible,button:focus-visible,.tools select:focus-visible,.scroll:focus-visible{outline-color:var(--accent)}
