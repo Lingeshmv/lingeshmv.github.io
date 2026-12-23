@@ -107,6 +107,7 @@ Open the folder in a code editor such as [VS Code](https://code.visualstudio.com
 | Colours | `style.css` | The COLOURS list at the top |
 | Name, role, email and About me | `index.html` | The comments in capitals, such as `ABOUT ME` |
 | What I do, Try me, projects, experience and education | `content.js` | Each list has a note above it |
+| Project list under My work | [projects repository](https://github.com/Lingeshmv/projects) | `projects.json`. Add a project there and it shows on this site |
 | Project pages | `projects` folder | The comments in capitals and `THE NUMBERS` |
 | Cards on the laptop | `index.html` | `SPRINT BOARD` |
 | Avatar | `avatar` folder | See below |
