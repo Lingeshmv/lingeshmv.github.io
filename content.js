@@ -18,7 +18,7 @@ const asks=[
    The drawing can be app, loop, shap or dash. */
 const cases=[
  ['A mobile app and a web platform','Applogiq, business analyst and project manager','app',['Wrote up more than ten client requirements in Jira as user stories with acceptance criteria.','Helped run sprint planning and backlog refinement with developers, testers and clients.','Coordinated UAT and defect tracking before each release.']],
- ['A SaaS health product','Meterbolic, business analyst and project manager intern','loop',['Turned requirements for product features into user stories and functional specifications.','Watched product KPIs and user feedback to find gaps and help set priorities.','Kept sprints and milestones on track with the product managers, developers and designers.']],
+ ['A product-based healthcare company','Meterbolic, business analyst and project manager intern','loop',['Turned requirements for product features into user stories and functional specifications.','Watched product KPIs and user feedback to find gaps and help set priorities.','Kept sprints and milestones on track with the product managers, developers and designers.']],
  ['Who reacts to a price change?','MSc dissertation, Coventry University','shap',['Built three classification models in Python to predict customer price sensitivity.','Used SHAP to show which factors drove each prediction.','Explained the findings to people without a technical background.']],
  ['Three years of data in Power BI','KPR Institute, data analyst intern','dash',['Built more than five dashboards to track KPIs across the institution.','Cleaned and checked three years of data in Excel and Power BI first.']]];
 
