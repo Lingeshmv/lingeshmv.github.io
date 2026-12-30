@@ -135,7 +135,6 @@ Please replace my name, avatar, work history and contact details with your own b
 - HTML, CSS and plain JavaScript
 - [three.js](https://threejs.org) for the 3D objects
 - [Archivo](https://fonts.google.com/specimen/Archivo) from Google Fonts
-- An AI image generator for the avatar, cut into layers and animated with CSS
 
 ## My projects
 
