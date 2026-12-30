@@ -137,8 +137,6 @@ Please replace my name, avatar, work history and contact details with your own b
 - [Archivo](https://fonts.google.com/specimen/Archivo) from Google Fonts
 - An AI image generator for the avatar, cut into layers and animated with CSS
 
-I built it with help from Claude, an AI assistant. I decided what it should say and do, gave feedback on each version and checked the content against my own experience.
-
 ## My projects
 
 The read me, Excel file and pictures for each project are in my [projects repository](https://github.com/Lingeshmv/projects).
